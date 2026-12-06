@@ -66,7 +66,7 @@ Selene is developed and maintained by Mahmoud Sallam under the Proteus-Nell/Sele
 <table align="center"><tr><td align="center" valign="top"><b>Figure 4</b><br><i>In-app privacy statement on encryption and its limits</i><br><img src="figures/figure4.jpeg" width="220"></td></tr></table>
 
 <p style="text-align: justify;">
-<b>Counterpoint.</b> A default lock only works on phones with a PIN or fingerprint set up, and the app explains that it “only hides the screen”. Counter-forensic features could also cause accidental deletion of medical records or a false sense of security.
+<b>Counterpoint.</b> A default lock requires a phone PIN or fingerprint, and the app explains that the lock “only hides the screen”. Counter-forensic features could also cause accidental deletion of medical records or a false sense of security.
 </p>
 
 
@@ -85,7 +85,7 @@ Selene is developed and maintained by Mahmoud Sallam under the Proteus-Nell/Sele
 <table align="center"><tr><td align="center" valign="top"><b>Figure 7</b><br><i>Insights after logging cycles of 18 to 82 days (left: prediction; right: track record)</i><br><img src="figures/figure7.jpeg" width="440"></td></tr></table>
 
 <p style="text-align: justify;">
-<b>Reasoning.</b> Clause 6.07 rules out claims that are “speculative … misleading, or doubtful”. Selene’s disclaimers, and its display of its own error rate, meet this well. But irregular users see the same “four out of five” sentence although it holds only about half the time for them, which makes it misleading in the sense 6.07 describes. Phase labels (“Follicular”, “Luteal”) are also shown by default, although they are inferred from dates.
+<b>Reasoning.</b> Clause 6.07 rules out claims that are “speculative … misleading, or doubtful”. Selene’s disclaimers and display of its own error rate are consistent with this requirement. But irregular users see the same “four out of five” sentence, although it holds only about half the time for them, making it misleading under 6.07. Phase labels (“Follicular”, “Luteal”) are also shown by default, although they are inferred from dates.
 </p>
 
 <p style="text-align: justify;">
@@ -100,7 +100,7 @@ Selene is developed and maintained by Mahmoud Sallam under the Proteus-Nell/Sele
 </p>
 
 <p style="text-align: justify;">
-<b>Evidence.</b> The app withholds a prediction once its 80% window reaches 14 days (<code>priors_bundled.dart</code>). In the backtest this happened to 63.7% of irregular users’ predictions, against 5.2% for regular users (Appendix A). The user then sees their own figures and the message “Cycles that vary this much are worth showing a clinician”, a screen the code says “must never be a dead end” (<code>intervals.dart</code>). Separately, cycles under 15 days are dropped as “implausibly short” (<code>cycle_rules.dart</code>): after we logged four cycles, one of them 12 days long, the app counted three without explanation (Figure 8).
+<b>Evidence.</b> The app withholds a prediction once its 80% window reaches 14 days (<code>priors_bundled.dart</code>). In the backtest this happened to 63.7% of irregular users’ predictions, against 5.2% for regular users (Appendix A). Users then see their own figures alongside the message “Cycles that vary this much are worth showing a clinician”, a screen the code says “must never be a dead end” (<code>intervals.dart</code>). Separately, cycles under 15 days are dropped as “implausibly short” (<code>cycle_rules.dart</code>): after we logged four cycles, one of them 12 days long, the app counted three without explanation (Figure 8).
 </p>
 
 <table align="center"><tr><td align="center" valign="top"><b>Figure 8</b><br><i>Insights counting three cycles after four were logged</i><br><img src="figures/figure8.jpeg" width="220"></td></tr></table>
@@ -131,7 +131,7 @@ Selene is developed and maintained by Mahmoud Sallam under the Proteus-Nell/Sele
 </p>
 
 <p style="text-align: justify;">
-<b>Counterpoint.</b> Open code lets anyone inspect the app, and a private channel would require collecting contact details, against the no-collection design.
+<b>Counterpoint.</b> Open code lets anyone inspect the app, while a private channel would require collecting contact details, which would conflict with the app’s no-collection design.
 </p>
 
 

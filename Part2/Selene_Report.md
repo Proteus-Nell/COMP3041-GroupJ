@@ -1,49 +1,56 @@
-# COMP3041-GroupJ-Assignment1 [Reflective Proposal]
+# COMP3041-GroupJ-Assignment2 [Ethical Analysis Report]
 
 ## Introduction
 
 <p style="text-align: justify;">
-Selene is an Android menstrual/period cycle tracker built using Flutter and Dart, built and maintained by one of the members in Group J. It is distributed via signed GitHub Release APKs rather than a known application store such as Google Play Store, Apple Store, or F-Droid. Selene's primary function is to promote the access of reproductive health and facilitate access to broader care options, including medication interactions screenings while being designed with user privacy and data sensitivity in mind.
+Selene is an Android menstrual cycle tracker built with Flutter and Dart, developed and maintained by one of the members of Group J. It is distributed as signed APK files through GitHub Releases rather than through an app store such as Google Play or F-Droid. Its primary purpose is to improve access to reproductive health information and broader care options, including medication interaction screening, while being designed around user privacy and data sensitivity.
 </p>
 
 <p style="text-align: justify;">
-Users are able to log their menstrual flow, symptoms, chronic conditions, intimate activity, and fertility biomarkers and predictions on their upcoming menstruation date; they are also able to export PDF/CSV summaries of their logged data and check medicinal interactions across approximately 5,600 drugs logged by the Food & Drug Administration through one of their openFDA datasets.
+Users can log menstrual flow, symptoms, chronic conditions, intimate activity and fertility biomarkers, and see predictions of their next period. They can also export PDF/CSV summaries of their data and check medication interactions across approximately 5,600 drugs from the Food and Drug Administration’s openFDA datasets.
 </p>
 
 <p style="text-align: justify;">
-Selene is aimed primarily towards privacy-conscious menstruating users, including but not limited to users in anti-abortion jurisdictions, patients with neuroendocrinological disorders (such as PMOS/PCOS, Endometriosis). Selene may be of interest to the aforementioned target audience due to the routine dissemination and marketing of user data (including Personally Identifiable Information) to data brokers by commercially available Period Tracking Applications (PTAs) (Zadushlivy et al., 2025).
+Selene is aimed primarily at privacy-conscious menstruating users, including users in jurisdictions that restrict abortion and patients with conditions such as PMOS/PCOS and endometriosis. Its significance lies in its contrast with commercial period tracking applications (PTAs), which routinely share user data, including personally identifiable information, with data brokers (Zadushlivy et al., 2025). Flo, a tracker with more than 100 million users, settled US Federal Trade Commission allegations that it had shared users’ health data with marketing and analytics firms, including Facebook and Google, despite promising to keep it private (Federal Trade Commission, 2021). Because Selene collects no analytics, the size of its own user base is unknown.
 </p>
 
 ## Involved Stakeholders
 
-<p style="text-align: justify;"> 
-Selene affects several stakeholders/groups based on its design choice and intended audience, particularly relating to menstruating individuals and especially ones whom do not wish to share their data with data brokers.
+<p style="text-align: justify;">
+Selene affects several groups through its design choices and intended audience, particularly menstruating individuals who do not wish to share their data with data brokers.
 </p>
 
 ### 2.1 Direct Users
 
-1. **Privacy Focused Users**: <p style="text-align: justify;"> Users who desire to not have either their personally identifiable information (PII) or their marketable information sold to data brokers. Selene does that by stripping internet access from the app and does not process or possess any information which can be verified due to its open-source nature. </p>
-2. **Users in countries that do not support reproductive care**: <p style="text-align: justify;"> Selene aims to combat this by encrypting the stored data, however it cannot defeat available forensic extraction methods to national entities such as Cellebrite. </p>
+1. **Privacy-focused users**: <p style="text-align: justify;"> Users who do not want their personally identifiable or marketable information sold to data brokers. Selene removes this risk by design: the installed APK requests no internet or network permission and disables cloud backup (Appendix B), and because the code is open source, anyone can verify this. The cost falls on the same users, since without a cloud copy a lost phone loses every unexported record. </p>
+2. **Users in jurisdictions that restrict reproductive care**: <p style="text-align: justify;"> For these users, period records can become legal evidence (Kelly & Habib, 2023). Selene encrypts its database, and the app warns that encryption “does not protect an unlocked phone” (Figure 4). It cannot defeat forensic extraction tools available to state authorities, such as Cellebrite, and its app lock is off by default (Figure 2). </p>
+3. **Users with irregular or short cycles**: <p style="text-align: justify;"> Users with conditions such as PMOS/PCOS or endometriosis rely most on prediction, yet in our backtest their periods fell inside the predicted window 47.7% of the time, against 85.3% for regular users, and 63.7% of their predictions were withheld (Appendix A). Cycles under 15 days are also left out without notice (Figure 8). </p>
 
 ### 2.2 Operating Entity & Developer
 
-<p style="text-align: justify;"> 
-Selene is developed and maintained by Mahmoud Sallam under the Proteus-Nell/Selene repository. Selene circumvents GDPR Data Controller responsibilites and CCPA/Washington consumer health data scope through the omission of key features that would otherwise benefit the project, such as exclusion of biomarkers in the menstrual cycle prediction.
+<p style="text-align: justify;">
+Selene is developed and maintained by Mahmoud Sallam in the Proteus-Nell/Selene repository. Because the app collects no data, the developer falls outside GDPR data controller duties and outside the scope of the CCPA and Washington’s consumer health data law. Keeping Selene out of medical device regulation (Keutzer & Simonsson, 2020) also meant leaving out features that would benefit users, such as using biomarkers in cycle prediction.
 </p>
 
-<p style="text-align: justify;"> Selene lacks the support of clinically-compentent staff due to a lack of resources and manpower, further underpinning the infancy of the project.
+<p style="text-align: justify;">
+As a single volunteer, the developer has no clinically competent staff to review the app’s medical content and carries sole responsibility for it, while the MIT licence provides the code “as is”, without warranty.
+</p>
 
 ### 2.3 Data Providers
 
-<p style="text-align: justify;"> Selene bundles data from the Food and Drug Administration (FDA) through their openFDA datasets and the National Center for Complementary and Integrative Health (NCCIH).
+<p style="text-align: justify;">
+Selene bundles data from the Food and Drug Administration’s openFDA datasets and the National Center for Complementary and Integrative Health (NCCIH), so any error in these sources passes directly into the interaction checker.
 </p>
 
-<p style="text-align: justify;"> Selene utilises GitHub its development platform of choice for storing, tracking, and code collaboration. Additionally, DuckDuckGo is used for medication interaction browser handoffs when users would like verify that their medication does not interact negatively.
+<p style="text-align: justify;">
+GitHub hosts development and releases, and its public Issues page is the only feedback channel, which shapes how users can report problems (see Issue 4). DuckDuckGo receives the search when users choose to check a medication interaction in their browser.
 </p>
 
 ### 2.4 Indirect Stakeholders
 
-<p style="text-align: justify;"> Intimate partners and potential offspring are considered as indirect shareholders due to the information stored by the direct users either pertaining to them directly or resulting in decisions regarding them; as sexual intimacy on a given day is an toggleable option that may be recorded for the user, while medication usage and ovulation tracking is directly involved in the process of procreation.
+<p style="text-align: justify;">
+Intimate partners and potential children are indirect stakeholders. Partners are affected because intercourse records, which the app calls “the most sensitive thing Selene stores” (Figure 3), also concern them. Potential children are affected because medication and ovulation tracking can shape decisions about conception. Clinicians are affected because the app refers users with highly variable cycles to “a clinician” and exports PDF summaries they may be shown, without knowing how reliable the predictions are. State authorities in restrictive jurisdictions are adversarial stakeholders, whose access the encryption and app lock are meant to resist.
+</p>
 
 ## Analysis of Ethical Issues using the SE Code of Ethics
 
@@ -106,7 +113,7 @@ Selene is developed and maintained by Mahmoud Sallam under the Proteus-Nell/Sele
 <table align="center"><tr><td align="center" valign="top"><b>Figure 8</b><br><i>Insights counting three cycles after four were logged</i><br><img src="figures/figure8.jpeg" width="220"></td></tr></table>
 
 <p style="text-align: justify;">
-<b>Reasoning.</b> Clause 1.07 asks engineers to “consider … factors that can diminish access to the benefits of software”. Selene does so partly, since withheld predictions still leave users with useful information. But irregular users, who most need help planning, went without a prediction about two times in three, so Part 1’s concern was partly right. Users with genuinely short cycles, as in polymenorrhoea, are silently treated as having made a mistake, which also falls short of 6.07.
+<b>Reasoning.</b> Clause 1.07 asks engineers to “consider … factors that can diminish access to the benefits of software”. Selene does so partly, since withheld predictions still leave users with useful information. But irregular users, who most need help planning, went without a prediction about two times in three, so Part 1’s concern was partly right. This is a design choice rather than a bug: the developer told us the threshold was meant to flag high variance for regular users and did not account for users with endocrine disorders. Users with genuinely short cycles, as in polymenorrhoea, are silently treated as having made a mistake, which also falls short of 6.07.
 </p>
 
 <p style="text-align: justify;">
@@ -121,7 +128,8 @@ Selene is developed and maintained by Mahmoud Sallam under the Proteus-Nell/Sele
 </p>
 
 <p style="text-align: justify;">
-<b>Evidence.</b> The test suite includes “golden vectors” that fail the build if the Dart and Python models disagree, and a check that blocks network permissions. Yet the app’s About section shows only a version number (Figure 9), the Privacy Policy names public GitHub Issues as the only contact route, and the MIT licence provides the code “as is”. We also found that after we chose “Not now” on the reminders prompt, both reminder switches still showed as on while Android blocked notifications (Figures 10 and 11).
+<b>Evidence.</b> The test suite includes “golden vectors” that fail the build if the Dart and Python models disagree, and a check that blocks network permissions. Yet the app’s About section shows only a version number (Figure 9), the Privacy Policy names public GitHub Issues as the only contact route, and the MIT licence provides the code “as is”. No roadmap is published, so users cannot see whether a reported problem will be fixed.
+We also found that after we chose “Not now” on the reminders prompt, both reminder switches still showed as on while Android blocked notifications (Figures 10 and 11).
 </p>
 
 <table align="center"><tr><td align="center" valign="top"><b>Figure 9</b><br><i>About section, showing only the version number</i><br><img src="figures/figure9.jpeg" width="220"></td><td align="center" valign="top"><b>Figure 10</b><br><i>Reminder switches still on after choosing "Not now"</i><br><img src="figures/figure10.jpeg" width="220"></td><td align="center" valign="top"><b>Figure 11</b><br><i>Android notification settings: notifications blocked for Selene</i><br><img src="figures/figure11.png" width="220"></td></tr></table>
@@ -153,7 +161,7 @@ Selene is developed and maintained by Mahmoud Sallam under the Proteus-Nell/Sele
 ### Where the Code does not settle the question
 
 <p style="text-align: justify;">
-The SE Code leaves three tensions unresolved, which the next section examines.
+In three places, clauses of the SE Code point in opposite directions and the Code gives no rule for ranking them, so it cannot settle the dilemma alone. The next section examines these tensions.
 </p>
 
 1. <b>Privacy against data loss.</b> Disabling cloud backup serves 3.12, but a lost phone loses every unexported record.
@@ -248,33 +256,38 @@ Clause 1.01 asks engineers to “accept full responsibility for their own work�
 ## Critical Reflection
 
 <p style="text-align: justify;">
-As we delved through the codebase, independently tested it and interpreted the developer's justifications, we came to the understanding that varying SE Code come into direct contradiction when dealing with real-life projects, highlighting tensions between privacy (3.12) and data loss, competence (2.01) and development independence, in addition to full responsibility or lack therefore (1.01 & 6.08) in tandem with open-source licensing.
+Testing the app, reading its code and weighing the developer’s justifications showed us that SE Code clauses can pull in opposite directions in a real project: privacy (3.12) against data loss, competence (2.01) against independent development, and full responsibility (1.01, 6.08) against open-source licensing. Our own evidence also narrowed several Part 1 claims: the database is now encrypted, and irregular users are referred to a clinician rather than abandoned.
 </p>
 
 <p style="text-align: justify;">
-Introducing ethical theories allowed us to resolve some of the disputes, however it also highlighted further conflicts betwen them. A prime example pertains to the one of the core design decisions of retaining all information locally, thus protecting users against subpoena's on the developer when it pertains to their data. However, in doing so it exposed a version of Utilitarianism's Calculation Problem (Quinn, 2020) which highlighted the lack of telemetry that is collected by the application, this becomes an issue when said telemetry is needed for bug reports and maintenance logs, which becomes increasingly more important due to the nature of the application.
+The ethical theories resolved some of these tensions but revealed conflicts of their own. Keeping all data on the device protects users from subpoenas served on the developer, which utilitarianism strongly favours. Yet the same choice means Selene collects no telemetry, so the developer cannot see how many users have irregular cycles or which bugs they meet, such as the reminder bug. This is a concrete form of utilitarianism’s Calculation Problem (Quinn, 2020): the design that best protects privacy also removes the information needed to judge its other consequences.
 </p>
 
 <p style="text-align: justify;">
-Ontop of that, having the SE Code (1.04) and Kantian Deontology align with Selene's plain disclosure mechanisms, while retaining the rule-based honesty minimised the level of care and character present which went against the Ethics of Care theory.
+The approaches also disagreed about what counts as enough. The SE Code (1.04) and Kantian deontology were largely satisfied by Selene’s plain disclosures, such as the warning that encryption does not protect an unlocked phone. The Ethics of Care was not: an honest warning still leaves users to act alone, with no relationship through which they can be supported. Rule-based honesty is not the same as care.
 </p>
 
 <p style="text-align: justify;">
-All in all, these tensions provided us with a new perspective on professional responsibility in software engineering. Where ethical practice should be seen as more of a proactive measure and approach instead of a bureaucratic process that requires a set of conditions to be met. Furthermore, when lone developers aim to break into the health software sphere, they may be encumbered with the expensive clinical certification and the need to sustain personal care relationships with thousands of anonymous users. This does not necessarily come from a place of neglect or malicious but is shaped based on the current sociopolitical sphere and laws that are set.
+These conflicts changed how we see professional responsibility. Ethical practice is a proactive judgement about who carries the costs of a design, not a checklist of conditions to meet. They also showed that Selene’s gaps come less from neglect than from its circumstances: a lone developer cannot afford clinical certification or sustain caring relationships with thousands of anonymous users, and the current legal and political climate makes collecting no data the safest choice for users.
+</p>
 
 ## Recommendations for Improving Ethical Standing
 
 <p style="text-align: justify;">
-The following recommendations are aimed at retaining Selene's intended design and target demographic while realistically addressing the aforementioned theoretical tensions and stated issues.
+The following recommendations aim to keep Selene’s intended design and target users while addressing the issues and tensions identified above.
 </p>
 
-1. <p style="text-align: justify;"> <b>Resolve the Notification/Reminder Synchronisation Bug:</b> Have Selene read the live OS permission state on launch and while browsing through the in-app settings and have it display warning prompt in order to inform the users of the issue. Doing so mitigates avoidable anxienty over potentially missed period alerts and furthers responsible engineering care which is within both Utilitarianism and Ethics of Care.
+1. <p style="text-align: justify;"> <b>Fix the reminder synchronisation bug:</b> Selene should read the live Android notification permission at launch and whenever its settings are opened, and warn users when reminders are on in the app but blocked by the system (Figures 10 and 11). This prevents avoidable anxiety over missed period alerts and reflects the responsible engineering that both utilitarianism and the Ethics of Care call for (3.10, 6.08).
 </p>
 
-2. <p style="text-align: justify;"> <b> Implement a Private Route for Reporting Bugs/Features:</b> Adding the ability for users to be able to provide bug reports and diagnostic data without necesitating the need for network permission allows for the Ethics of Care theory to be resolved as the "cared-for" will now possess a safe way to respond and higlight issues when they arise.
+2. <p style="text-align: justify;"> <b>Add a private route for reporting problems:</b> Users should be able to create a bug report with diagnostic data on the device and send it through a channel of their choice, such as email, without the app needing network permission. This gives the “cared-for” a safe way to respond and raise problems, as the Ethics of Care requires, and removes the need to disclose health details in public GitHub Issues (6.08, 3.12).
 </p>
 
-3. <p style="text-align: justify;"> <b> Provide an Initial Prompt for App Locking & Periodic Backups: </b> During the process of on-boarding, include the option for users to be able to toggle the "Require unlock" option on while also providing them with an optional local reminder to export a passphrase-protected backup. This improves the data retention and reliability which pertains to Utilitarianism, retains the user's informed decision under Kant's Formula of Humanity and narrows the gap between "caring about" and "caring for" the users under the Ethics of Care.
+3. <p style="text-align: justify;"> <b>Prompt for app locking and backups during setup:</b> During onboarding, offer users the option to turn on “Require unlock”, and an optional local reminder to export a passphrase-protected backup. This reduces data loss under utilitarianism, keeps the decision with the user under Kant’s Formula of Humanity, and narrows the gap between “caring about” and “caring for” users under the Ethics of Care.
+</p>
+
+4. <p style="text-align: justify;"> <b>Make prediction confidence honest for every user:</b> Base the confidence sentence on the user’s own past accuracy, which the app already calculates (Figure 7), instead of showing every user “about four out of five times”. Phase labels inferred from dates should be off by default, and users should be told when a cycle under 15 days is left out, with the option to keep it. This removes the 6.07 divergence, gives users information they can rely on, as Kant’s Formula of Humanity requires, and stops burdening the least advantaged for no benefit, as Rawls’ Difference Principle requires.
+</p>
 
 ## Appendix A: Backtest of the prediction model
 
